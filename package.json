@@ -1,0 +1,14 @@
+{
+  "name": "x-markdown-paste",
+  "version": "0.2.0",
+  "description": "Chrome extension that applies native bold and italic formatting when pasting Markdown into the X (Twitter) post composer.",
+  "license": "MIT",
+  "repository": "https://github.com/anneheartrecord/x-markdown-paste",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "15.1.0"
+  }
+}

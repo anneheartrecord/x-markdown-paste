@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "X Markdown Paste",
+  "description": "向空白或已全选的 X 发帖框粘贴 Markdown 时自动应用原生粗体和斜体。仅本地处理，不发布。",
+  "version": "0.2.0",
+  "content_scripts": [{
+    "matches": ["https://x.com/*"],
+    "js": ["markdown-it.js", "format.js", "paste.js"],
+    "run_at": "document_start"
+  }]
+}
