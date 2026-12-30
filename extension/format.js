@@ -3,7 +3,13 @@ function xMarkdownParser(MarkdownIt) {
   const md = new MarkdownIt({html: false}).disable(['table', 'strikethrough'])
   return function parse(raw) {
     const source = raw.replace(/\r\n?/g, '\n')
-    const body = source.replace(/^---[ \t]*\n[\s\S]*?\n---[ \t]*\n(?=[\s\S]*\S)/, '')
+    // A horizontal rule can also be the first line of a regular post.
+    const body = source.replace(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*\n(?=[\s\S]*\S)/, (all, header) => {
+      const lines = header.split('\n').filter(s => s.trim() && !s.trimStart().startsWith('#'))
+      const key = /^[\w.-]+:(?:[ \t]|$)/
+      return lines.length && key.test(lines[0]) &&
+        lines.every(s => key.test(s) || /^[ \t]+/.test(s) || /^- /.test(s)) ? '' : all
+    })
     const lines = [''], ranges = [], lists = [], links = []
     let bold = 0, italic = 0, quote = 0, previousEnd = 0, changed = body !== source
     function append(value) {
@@ -74,7 +80,7 @@ function xMarkdownParser(MarkdownIt) {
         }
       }
     }
-    return {text:lines.join('\n'), ranges, changed}
+    return {text:lines.join('\n'), ranges, changed, markdown:body}
   }
 }
 if (typeof module !== 'undefined') module.exports = xMarkdownParser

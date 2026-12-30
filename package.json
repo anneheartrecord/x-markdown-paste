@@ -1,7 +1,7 @@
 {
-  "name": "x-markdown-paste",
-  "version": "0.2.0",
-  "description": "Chrome extension that applies native bold and italic formatting when pasting Markdown into the X (Twitter) post composer.",
+  "name": "fengx",
+  "version": "0.4.0",
+  "description": "FengX by Shanfeng — Preview Markdown and format posts for compatible X editors locally.",
   "license": "MIT",
   "repository": "https://github.com/anneheartrecord/x-markdown-paste",
   "scripts": {

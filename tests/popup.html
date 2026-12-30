@@ -1,0 +1,72 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>FengX popup tests</title>
+<output>pending</output>
+<iframe src="../extension/popup.html" width="640" height="400"></iframe>
+<script>
+const frame = document.querySelector('iframe')
+const log = document.querySelector('output')
+let count = 0
+function expect(ok, name) {
+  if (!ok) throw Error(name)
+  count++
+}
+frame.addEventListener('load', async () => {
+  try {
+    const win = frame.contentWindow
+    const doc = frame.contentDocument
+    const $ = sel => doc.querySelector(sel)
+    const src = $('#source')
+    const result = $('#result')
+    const set = value => {
+      src.value = value
+      src.dispatchEvent(new Event('input'))
+    }
+    const written = []
+    Object.defineProperty(win.navigator, 'clipboard', {value:{
+      writeText:async value => written.push(value)
+    }})
+    expect(doc.body.scrollWidth <= 640 && doc.body.scrollHeight <= 400, 'dimensions')
+    expect($('#plain').getAttribute('aria-pressed') === 'true', 'plain default')
+    src.setSelectionRange(3,3)
+    src.dispatchEvent(new Event('paste'))
+    expect(src.selectionStart === 0 && src.selectionEnd === src.value.length, 'replace example')
+    const raw = '# 春天\n\n**海风**与*日落*，***重叠***。\n<img src=x onerror=alert(1)>'
+    set(raw)
+    const clean = '春天\n\n海风与日落，重叠。\n<img src=x onerror=alert(1)>'
+    expect(result.textContent === clean && !result.querySelector('img'), 'text-only preview')
+    $('#copy').click()
+    await Promise.resolve()
+    expect(written[0] === clean, 'copy plain')
+    $('#rich').click()
+    expect(result.textContent === clean && !result.querySelector('img'), 'safe rich preview')
+    expect(result.querySelector('strong').textContent === '春天', 'heading')
+    expect(result.querySelector('em strong').textContent === '重叠', 'nested styles')
+    expect($('#copy span').textContent === '复制 Markdown', 'rich label')
+    $('#copy').click()
+    await Promise.resolve()
+    expect(written[1] === raw, 'copy markdown')
+    set('---\ntags: private\n---\n**公开内容**')
+    $('#copy').click()
+    await Promise.resolve()
+    expect(written[2] === '**公开内容**', 'no frontmatter in markdown copy')
+    win.navigator.clipboard.writeText = async () => { throw Error('denied') }
+    $('#copy').click()
+    await new Promise(done => setTimeout(done, 0))
+    expect(src.value.slice(src.selectionStart, src.selectionEnd) === '**公开内容**', 'manual copy selection')
+    set('**重复**\n'.repeat(130))
+    src.scrollTop = src.scrollHeight
+    src.dispatchEvent(new Event('scroll'))
+    expect(result.scrollTop > 0 && result.scrollHeight - result.scrollTop === result.clientHeight, 'follow scroll')
+    set('x'.repeat(100001))
+    expect($('#copy').disabled && !result.textContent, 'oversize')
+    $('#reset').click()
+    expect(!src.value && $('#copy').disabled, 'clear')
+    $('#reset').click()
+    expect(src.value.includes('山风') && !$('#copy').disabled, 'restore sample')
+    expect($('header a').href === 'https://x.com/Charles77xixi', 'creator')
+    expect($('.portrait').naturalWidth > 0, 'avatar loaded')
+    log.textContent = 'PASS ' + count
+  } catch (e) {log.textContent = 'FAIL ' + e.message}
+})
+</script>

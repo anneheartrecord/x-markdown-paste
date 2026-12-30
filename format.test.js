@@ -31,3 +31,9 @@ test('普通文字和不成对的星号原样粘贴', () => {
 test('去掉独立的笔记属性区', () => {
   check('---\ntags: test\n---\n\n正文**加粗**。','正文加粗。',[[0,'b','加粗']])
 })
+test('水平分隔线之间的正文不能误当作笔记属性删除', () => {
+  for (const first of ['第一段', '正文中有：标点', 'title: test\n仍是正文']) {
+    const result = parse('---\n' + first + '\n---\n第二段')
+    assert.ok(result.text.includes(first) && result.text.includes('第二段'))
+  }
+})

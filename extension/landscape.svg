@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 110" fill="none">
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ABC5C2" stop-opacity=".44"/><stop offset="1" stop-color="#DFE9E5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".36" stop-color="white"/>
+    </linearGradient>
+    <mask id="left"><path fill="url(#fade)" d="M0 0H440V110H0z"/></mask>
+  </defs>
+  <g mask="url(#left)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M15 76Q72 58 85 49T110 43L130 50Q147 45 179 22Q189 15 201 25L215 36L224 35Q259 55 280 56Q319 60 358 41L379 25Q389 17 396 21L410 31L425 23L445 14V105H0Z" fill="url(#wash)"/>
+    <g stroke="#7A9B9C" stroke-width="1.3" opacity=".54">
+      <path d="M0 81Q53 70 85 49Q96 40 102 41Q111 42 129 51M72 73C118 62 137 52 163 34L179 22Q189 14 201 25L215 36M209 33Q214 38 221 35T242 43Q270 58 291 57"/>
+      <path d="M334 52Q356 46 375 29Q385 18 393 20Q398 20 411 32L420 35M402 38Q421 25 446 14"/>
+    </g>
+    <path d="M22 103Q106 95 145 71L156 70L182 56Q194 49 205 54Q238 71 265 79L320 74Q351 69 379 58Q394 51 408 41L422 46L447 31V111H0" fill="url(#wash)"/>
+    <path d="M0 78C111 38 119 98 218 64C247 54 236 45 227 49C208 59 239 80 275 70M60 90C112 71 154 99 224 72M341 69C376 73 393 49 417 53S437 69 425 68C417 67 419 61 424 61M350 74C395 75 389 49 453 63" stroke="#347BFF" stroke-width="1.6" opacity=".88"/>
+    <path d="M115 59Q117 46 118 43Q120 56 131 58Q120 60 118 73Q116 62 105 58Z" fill="#3079FF"/>
+    <path d="M119 42L120 35M133 55L140 54M102 61L97 63M112 71L109 76M129 68L132 71" stroke="#3079FF" stroke-width="1.5"/>
+    <path d="M419 75Q420 82 427 83Q421 84 419 92Q418 84 411 83Q418 82 419 75" fill="#2777FD"/>
+  </g>
+</svg>

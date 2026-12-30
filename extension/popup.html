@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>FengX · 山风</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <h1>Feng<span>X</span></h1>
+  <a href="https://x.com/Charles77xixi" target="_blank" rel="noopener noreferrer" title="前往山风的 X 主页">
+    <b>山风</b> @Charles77xixi
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>
+  </a>
+  <img class="portrait" src="icons/shanfeng.png" alt="">
+</header>
+<main>
+  <section class="source">
+    <div class="bar">
+      <label for="source">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="2.5"/><path d="M5 15.5V9l3 4 3-4v6.5M17 8.5v7m-2.5-2.6 2.5 2.6 2.5-2.6"/></svg>
+        Markdown
+      </label>
+      <button id="reset" type="button">清空示例</button>
+    </div>
+    <textarea id="source" placeholder="粘贴或输入 Markdown…" spellcheck="false" autocomplete="off"># 山风的周末清单
+
+合上电脑，去吹吹**海风**。
+
+- 骑车去看日落
+- 在海边读几页书
+- 写一条不聊工作的推文</textarea>
+  </section>
+  <section class="result">
+    <div class="bar">
+      <h2 id="preview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12S5.5 5 12 5s10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        预览
+      </h2>
+      <div class="switch" role="group" aria-label="预览格式">
+        <button type="button" id="plain" aria-pressed="true">纯文本</button>
+        <button type="button" id="rich" aria-pressed="false">富文本</button>
+      </div>
+    </div>
+    <div id="result" role="region" aria-labelledby="preview" tabindex="0"></div>
+  </section>
+</main>
+<footer>
+  <div class="info">
+    <div class="meta">
+      <span id="mode">本地预览</span>
+      <span id="count"></span>
+    </div>
+    <p id="note" role="status"></p>
+  </div>
+  <button id="copy" type="button" disabled>
+    <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 5V4.5A1.5 1.5 0 0 0 13.5 3H5.6A1.6 1.6 0 0 0 4 4.6v9.8A1.6 1.6 0 0 0 5.6 16"/></svg>
+    <svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+    <span>复制纯文本</span>
+  </button>
+</footer>
+<script src="markdown-it.js"></script>
+<script src="format.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
